@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APNI SOCIETY — Smart Society Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E2855',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF0F9',
+        'on-primary-container': '#081B3D',
+        'secondary': '#0A8754',
+        'on-secondary': '#000503',
+        'secondary-container': '#E2F4EC',
+        'on-secondary-container': '#053B24',
+        'secondary-dark': '#076E43',
+        'on-secondary-dark': '#FFFFFF',
+        'surface': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EAE4D7',
+        'on-surface': '#0E2855',
+        'on-surface-variant': '#4A5568',
+        'muted-text': '#64748B',
+        'outline': '#8E909A',
+        'outline-variant': '#E2DDD2',
+        'success': '#0A8754',
+        'on-success': '#030303',
+        'success-container': '#E2F4EC',
+        'on-success-container': '#053B24',
+        'warning': '#EE7B1A',
+        'on-warning': '#2A1200',
+        'warning-container': '#FFF0E2',
+        'on-warning-container': '#5C2B00',
+        'error': '#E05252',
+        'on-error': '#1B1B1B',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] flex flex-col justify-between px-gutter-lg py-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center justify-between">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA05l2haVFcl63vRdO4HiAbM4-Q-CKJVh0_Zh8BVANlxfATX8s9nXt0_utWZM-NHbf59i201j1V_XqzavQ8l_kp-n_7QMS1DeFOugY1kLA5JdMfYuyYEk3KTmdZxAWHNOhlCJVgXTQNKcrWrH785Lmc5X7KGCvJ0oFylB4zyt9Gv4P-JORAwsOsXxhWHX_RQMQtajDlwdScVRiNOq_SOxE3ZDwsxB0IRwMwKaZZbU_rsJaun7ti-6Du3_E" alt="Apni Society" class="h-10 w-auto object-contain rounded-sm">
+      <a href="../auth-login/LoginAndOtp.html" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-lg text-on-surface-variant hover:bg-surface-container-high" data-design-text-token="label-lg">Skip</a>
+    </header>
+
+    <section class="flex flex-col items-center gap-gutter-xl my-auto py-gutter-xl">
+      <div class="w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container p-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3Om6MsOXCl9MnccUV8baF1BwAa7Td4D9IXYaK0dl4JaqmBBbyWvTsoCeLyWSi4OeOnSOt3t0yjQ8aNZ2bNNhAqN1_N6mLQmGeNA5m4_2b5t_E-niTQ_EuB0iZZXmasu4Wak_oGHbc2DCVmGZVRSEJJrQtJQoZrfL21SeDJQ07UX7zSjV54MYByeU9nd_UklIQ-6yJL84DxCT2t0gzO60Zho6c73gNwgDOpdmoHvB4xuYjN30Yt6VuMoh0vQ" alt="Smart society management illustration" class="w-full aspect-[4/3] object-cover rounded-lg">
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-gutter-md px-gutter-sm">
+        <span class="rounded-full bg-primary-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">01 • Society Hub</span>
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+          Smart Society Management
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          Manage flats, residents, committee notices, and clubhouse bookings from one unified digital platform built for Indian apartments.
+        </p>
+      </div>
+    </section>
+
+    <footer class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-center gap-gutter-sm" aria-label="Step 1 of 3">
+        <span class="h-2 w-7 rounded-full bg-primary"></span>
+        <span class="h-2 w-2 rounded-full bg-outline-variant"></span>
+        <span class="h-2 w-2 rounded-full bg-outline-variant"></span>
+      </div>
+
+      <a href="../onboarding-2/OnboardingVisitorsSecurity.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex w-full items-center justify-center gap-gutter-sm rounded-md bg-primary px-gutter-xl py-gutter-md text-on-primary transition-colors duration-state-change hover:opacity-95">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Next: Gate Security</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </main>
+
+
+</body></html>

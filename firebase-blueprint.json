@@ -1,0 +1,281 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's private profile linking them to a society and role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "societyId": { "type": "string", "description": "Joined society document ID" },
+        "role": { "type": "string", "enum": ["ADMIN", "RESIDENT", "GUARD"] },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "societyId", "role", "displayName", "flatCode", "createdAt", "updatedAt"]
+    },
+    "SocietyCode": {
+      "title": "SocietyCode",
+      "description": "Join code lookup document mapping an uppercase join code to a society ID without PII.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "societyName": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "societyName", "adminUid", "createdAt"]
+    },
+    "Society": {
+      "title": "Society",
+      "description": "Housing society workspace root document.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "joinCode": { "type": "string" },
+        "totalFlats": { "type": "integer" },
+        "adminUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["name", "city", "joinCode", "totalFlats", "adminUid", "createdAt", "updatedAt"]
+    },
+    "SocietyMember": {
+      "title": "SocietyMember",
+      "description": "Enrolled member record inside a society.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "RESIDENT", "GUARD"] },
+        "displayName": { "type": "string" },
+        "phone": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "gateShift": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "societyId", "adminUid", "role", "displayName", "flatCode", "createdAt", "updatedAt"]
+    },
+    "MaintenanceDue": {
+      "title": "MaintenanceDue",
+      "description": "Monthly maintenance due record; payment status updated by Admin only.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "residentUid": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "residentName": { "type": "string" },
+        "monthLabel": { "type": "string" },
+        "amount": { "type": "integer" },
+        "maintenanceBase": { "type": "integer" },
+        "sinkingFund": { "type": "integer" },
+        "waterCharge": { "type": "integer" },
+        "parkingCharge": { "type": "integer" },
+        "dueDateMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "OVERDUE", "PAID"] },
+        "paidAtMillis": { "type": "integer" },
+        "receiptRef": { "type": "string" },
+        "updatedByNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "adminUid", "residentUid", "flatCode", "residentName", "monthLabel", "amount", "maintenanceBase", "sinkingFund", "waterCharge", "parkingCharge", "dueDateMillis", "status", "createdAt", "updatedAt"]
+    },
+    "VisitorEntry": {
+      "title": "VisitorEntry",
+      "description": "Visitor gate pass and entry/exit log without login OTP.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "residentUid": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "visitorType": { "type": "string", "enum": ["GUEST", "DELIVERY", "CAB", "SERVICE"] },
+        "vendorOrCompany": { "type": "string" },
+        "vehicleNumber": { "type": "string" },
+        "purpose": { "type": "string" },
+        "passCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_APPROVAL", "PRE_APPROVED", "INSIDE", "EXITED", "DENIED"] },
+        "entryAtMillis": { "type": "integer" },
+        "exitAtMillis": { "type": "integer" },
+        "approvedBy": { "type": "string" },
+        "gateName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "adminUid", "createdByUid", "residentUid", "name", "phone", "flatCode", "visitorType", "vendorOrCompany", "purpose", "passCode", "status", "gateName", "createdAt", "updatedAt"]
+    },
+    "ComplaintTicket": {
+      "title": "ComplaintTicket",
+      "description": "4-stage tracked complaint ticket.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "userId": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "raisedBy": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "priority": { "type": "string", "enum": ["HIGH", "NORMAL", "LOW"] },
+        "status": { "type": "string", "enum": ["SUBMITTED", "UNDER_REVIEW", "IN_PROGRESS", "RESOLVED"] },
+        "assignedStaff": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "adminUid", "userId", "ticketId", "flatCode", "raisedBy", "category", "title", "description", "priority", "status", "assignedStaff", "createdAt", "updatedAt"]
+    },
+    "NoticeItem": {
+      "title": "NoticeItem",
+      "description": "Society notice board announcement.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["IMPORTANT", "ANNOUNCEMENT", "FESTIVAL", "MAINTENANCE", "EMERGENCY"] },
+        "author": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "adminUid", "title", "body", "category", "author", "pinned", "createdAt", "updatedAt"]
+    },
+    "ResidentEntry": {
+      "title": "ResidentEntry",
+      "description": "Admin-managed resident directory record.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "wing": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "occupancyType": { "type": "string", "enum": ["OWNER", "TENANT"] },
+        "membersCount": { "type": "integer" },
+        "vehiclesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "adminUid", "flatCode", "wing", "name", "phone", "occupancyType", "membersCount", "vehiclesCount", "createdAt", "updatedAt"]
+    },
+    "StaffEntry": {
+      "title": "StaffEntry",
+      "description": "Admin-managed society staff record.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "phone": { "type": "string" },
+        "shift": { "type": "string" },
+        "onDuty": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "adminUid", "name", "role", "phone", "shift", "onDuty", "createdAt", "updatedAt"]
+    },
+    "FacilityItem": {
+      "title": "FacilityItem",
+      "description": "Bookable society amenity.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "capacity": { "type": "string" },
+        "openHours": { "type": "string" },
+        "rules": { "type": "string" },
+        "feeNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "adminUid", "name", "category", "capacity", "openHours", "rules", "feeNote", "createdAt", "updatedAt"]
+    },
+    "FacilityBookingItem": {
+      "title": "FacilityBookingItem",
+      "description": "Resident facility booking request.",
+      "type": "object",
+      "properties": {
+        "societyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "userId": { "type": "string" },
+        "facilityId": { "type": "string" },
+        "facilityName": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "bookedBy": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["societyId", "adminUid", "userId", "facilityId", "facilityName", "flatCode", "bookedBy", "dateLabel", "timeSlot", "status", "createdAt", "updatedAt"]
+    },
+    "FamilyMemberItem": {
+      "title": "FamilyMemberItem",
+      "description": "User's private family member record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "name": { "type": "string" },
+        "relation": { "type": "string" },
+        "age": { "type": "integer" },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "flatCode", "name", "relation", "age", "phone", "createdAt", "updatedAt"]
+    },
+    "VehicleItem": {
+      "title": "VehicleItem",
+      "description": "User's private registered vehicle.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "flatCode": { "type": "string" },
+        "type": { "type": "string", "enum": ["Car", "Two-Wheeler"] },
+        "model": { "type": "string" },
+        "plateNumber": { "type": "string" },
+        "parkingSlot": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "flatCode", "type", "model", "plateNumber", "parkingSlot", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private authenticated user profile." },
+    "/users/{userId}/family/{memberId}": { "schema": { "$ref": "#/entities/FamilyMemberItem" }, "description": "Private family members for user." },
+    "/users/{userId}/vehicles/{vehicleId}": { "schema": { "$ref": "#/entities/VehicleItem" }, "description": "Private vehicles for user." },
+    "/societyCodes/{joinCode}": { "schema": { "$ref": "#/entities/SocietyCode" }, "description": "Join code lookup (no PII)." },
+    "/societies/{societyId}": { "schema": { "$ref": "#/entities/Society" }, "description": "Society workspace metadata." },
+    "/societies/{societyId}/members/{memberId}": { "schema": { "$ref": "#/entities/SocietyMember" }, "description": "Enrolled members of society." },
+    "/societies/{societyId}/dues/{dueId}": { "schema": { "$ref": "#/entities/MaintenanceDue" }, "description": "Maintenance dues; payment updated by Admin only." },
+    "/societies/{societyId}/visitors/{visitorId}": { "schema": { "$ref": "#/entities/VisitorEntry" }, "description": "Visitor gate entries and QR passes." },
+    "/societies/{societyId}/complaints/{complaintId}": { "schema": { "$ref": "#/entities/ComplaintTicket" }, "description": "4-stage complaint tickets." },
+    "/societies/{societyId}/notices/{noticeId}": { "schema": { "$ref": "#/entities/NoticeItem" }, "description": "Society notice board." },
+    "/societies/{societyId}/residents/{residentId}": { "schema": { "$ref": "#/entities/ResidentEntry" }, "description": "Admin-managed resident directory." },
+    "/societies/{societyId}/staff/{staffId}": { "schema": { "$ref": "#/entities/StaffEntry" }, "description": "Admin-managed staff directory." },
+    "/societies/{societyId}/facilities/{facilityId}": { "schema": { "$ref": "#/entities/FacilityItem" }, "description": "Society amenities." },
+    "/societies/{societyId}/bookings/{bookingId}": { "schema": { "$ref": "#/entities/FacilityBookingItem" }, "description": "Facility booking requests." }
+  }
+}

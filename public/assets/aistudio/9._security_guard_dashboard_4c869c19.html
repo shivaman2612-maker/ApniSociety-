@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APNI SOCIETY — Security Guard Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E2855',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF0F9',
+        'on-primary-container': '#081B3D',
+        'secondary': '#0A8754',
+        'on-secondary': '#000503',
+        'secondary-container': '#E2F4EC',
+        'on-secondary-container': '#053B24',
+        'secondary-dark': '#076E43',
+        'on-secondary-dark': '#FFFFFF',
+        'surface': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EAE4D7',
+        'on-surface': '#0E2855',
+        'on-surface-variant': '#4A5568',
+        'muted-text': '#64748B',
+        'outline': '#8E909A',
+        'outline-variant': '#E2DDD2',
+        'success': '#0A8754',
+        'on-success': '#030303',
+        'success-container': '#E2F4EC',
+        'on-success-container': '#053B24',
+        'warning': '#EE7B1A',
+        'on-warning': '#2A1200',
+        'warning-container': '#FFF0E2',
+        'on-warning-container': '#5C2B00',
+        'error': '#E05252',
+        'on-error': '#1B1B1B',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Guard Header -->
+    <header class="sticky top-0 z-20 border-b border-outline-variant bg-primary px-gutter-lg py-gutter-md text-on-primary">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwJbA7Es8GBGhSAWgt3FaPTFPcIbu_ZYOHBLYtNl6TF4iO83UN4hQAbJz8sLe07F9kNHYyrvDqeFipvCZKhKc5F_jTQrAfbTxfx3iDjssq8XGXi8XgeH-pg_slve8ZubhHuOk1fVxyvZgW65h4EU9mp67KrRl_LWsgEEr78o9_xj-usmSd0SGnvgUm87IF9uTsk2DAnazEHxSQ_qHnKA5QF6Z1pcx2slVezWcZyVC3wgcXzqI" alt="Ramesh Tiwari" class="h-11 w-11 rounded-full object-cover border border-on-primary/30">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">Main Gate • Shift A</span>
+            <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Guard: Ramesh Tiwari</span>
+          </div>
+        </div>
+        <a href="../visitor-management/VisitorManagement.html" aria-label="Scan QR Pass" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-on-primary/15 text-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-section px-gutter-lg pt-gutter-lg">
+      <!-- Live Gate Counts -->
+      <section aria-label="Gate Counts" class="grid grid-cols-3 gap-gutter-sm">
+        <div class="rounded-lg border border-outline-variant bg-surface-container p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">46</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Today&#39;s Visitors</span>
+        </div>
+        <div class="rounded-lg border border-outline-variant bg-surface-container p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-headline text-headline-md text-on-warning-container tabular-nums" data-design-text-token="headline-md">3</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pending</span>
+        </div>
+        <div class="rounded-lg border border-outline-variant bg-surface-container p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-headline text-headline-md text-secondary-dark tabular-nums" data-design-text-token="headline-md">11</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inside Now</span>
+        </div>
+      </section>
+
+      <!-- Large Practical Action Buttons -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quick Gate Actions</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <a href="../visitor-management/VisitorManagement.html" class="rounded-xl bg-primary p-gutter-xl text-on-primary flex flex-col items-center justify-center gap-gutter-sm text-center">
+            <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">person_add</span>
+            <span class="font-title text-title-lg" data-design-text-token="title-lg">New Visitor</span>
+          </a>
+
+          <a href="../visitor-management/VisitorManagement.html" class="rounded-xl bg-secondary-dark p-gutter-xl text-on-secondary-dark flex flex-col items-center justify-center gap-gutter-sm text-center">
+            <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">local_shipping</span>
+            <span class="font-title text-title-lg" data-design-text-token="title-lg">Delivery Entry</span>
+          </a>
+
+          <a href="../visitor-management/VisitorManagement.html" class="rounded-xl border-2 border-primary bg-surface-container p-gutter-xl text-primary flex flex-col items-center justify-center gap-gutter-sm text-center">
+            <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">local_taxi</span>
+            <span class="font-title text-title-lg" data-design-text-token="title-lg">Cab Entry</span>
+          </a>
+
+          <a href="../visitor-management/VisitorManagement.html" class="rounded-xl border-2 border-outline-variant bg-surface-container p-gutter-xl text-on-surface flex flex-col items-center justify-center gap-gutter-sm text-center">
+            <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">logout</span>
+            <span class="font-title text-title-lg" data-design-text-token="title-lg">Visitor Exit</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Entries -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Gate Entries</h2>
+          <a href="../visitor-management/VisitorManagement.html" class="font-label text-label-md text-primary" data-design-text-token="label-md">View All</a>
+        </div>
+
+        <div class="rounded-lg border border-outline-variant bg-surface-container divide-y divide-outline-variant">
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Amit Verma (Amazon)</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Flat A-402 • 10:18 AM</span>
+            </div>
+            <span class="rounded-full bg-warning-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Waiting</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Suresh Patil (Guest)</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Flat B-203 • MH12 AB 4921</span>
+            </div>
+            <span class="rounded-full bg-success-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Inside</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Uber Cab (Drop)</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Flat A-105 • Exited 09:50 AM</span>
+            </div>
+            <span class="rounded-full bg-surface-container-high px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Exited</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Security guard navigation" class="fixed bottom-0 left-0 right-0 z-30 border-t border-outline-variant bg-surface-container px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 items-center text-center">
+        <a href="SecurityDashboard.html" class="flex flex-col items-center gap-gutter-xs text-primary">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../visitor-management/VisitorManagement.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Visitors</span>
+        </a>
+        <a href="../visitor-management/VisitorManagement.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Entries</span>
+        </a>
+        <a href="../visitor-management/VisitorManagement.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+        </a>
+        <a href="../profile/UserProfile.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

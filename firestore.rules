@@ -1,0 +1,565 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Core Primitives ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isValidJoinCode(code) {
+      return code is string && code.size() >= 4 && code.size() <= 16 && code.matches('^[A-Z0-9\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isTs(val) {
+      return val is timestamp && val <= request.time;
+    }
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+    function isOptInt(data, key, minVal, maxVal) {
+      return !(key in data) || (data[key] is int && data[key] >= minVal && data[key] <= maxVal);
+    }
+    function societyDoc(societyId) {
+      return get(/databases/$(database)/documents/societies/$(societyId)).data;
+    }
+    function memberPath(societyId, uid) {
+      return /databases/$(database)/documents/societies/$(societyId)/members/$(uid);
+    }
+    function isSocietyAdmin(societyId) {
+      return isSignedIn() && societyDoc(societyId).adminUid == request.auth.uid;
+    }
+    function isSocietyMember(societyId) {
+      return isSignedIn() && exists(memberPath(societyId, request.auth.uid));
+    }
+    function isSocietyGuard(societyId) {
+      return isSignedIn() &&
+             exists(memberPath(societyId, request.auth.uid)) &&
+             get(memberPath(societyId, request.auth.uid)).data.role == 'GUARD';
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.societyId is string && isValidId(data.societyId) &&
+             data.role in ['ADMIN', 'RESIDENT', 'GUARD'] &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             isOptStr(data, 'email', 160) &&
+             isOptStr(data, 'phone', 20) &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidSocietyCode(data) {
+      return data.societyId is string && isValidId(data.societyId) &&
+             data.societyName is string && data.societyName.size() >= 2 && data.societyName.size() <= 120 &&
+             data.adminUid is string && data.adminUid == request.auth.uid &&
+             isTs(data.createdAt);
+    }
+
+    function isValidSociety(data) {
+      return data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+             data.city is string && data.city.size() >= 2 && data.city.size() <= 120 &&
+             data.joinCode is string && isValidJoinCode(data.joinCode) &&
+             data.totalFlats is int && data.totalFlats >= 1 && data.totalFlats <= 5000 &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidMember(data, societyId, memberId) {
+      return data.userId is string && data.userId == memberId &&
+             data.societyId is string && data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.role in ['ADMIN', 'RESIDENT', 'GUARD'] &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             isOptStr(data, 'phone', 20) &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             isOptStr(data, 'gateShift', 80) &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidDue(data, societyId) {
+      return data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.residentUid is string && data.residentUid.size() <= 128 &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             data.residentName is string && data.residentName.size() >= 1 && data.residentName.size() <= 100 &&
+             data.monthLabel is string && data.monthLabel.size() >= 2 && data.monthLabel.size() <= 40 &&
+             data.amount is int && data.amount >= 0 && data.amount <= 10000000 &&
+             data.maintenanceBase is int && data.maintenanceBase >= 0 && data.maintenanceBase <= 10000000 &&
+             data.sinkingFund is int && data.sinkingFund >= 0 && data.sinkingFund <= 10000000 &&
+             data.waterCharge is int && data.waterCharge >= 0 && data.waterCharge <= 10000000 &&
+             data.parkingCharge is int && data.parkingCharge >= 0 && data.parkingCharge <= 10000000 &&
+             data.dueDateMillis is int && data.dueDateMillis > 0 &&
+             data.status in ['PENDING', 'OVERDUE', 'PAID'] &&
+             isOptInt(data, 'paidAtMillis', 0, 9999999999999) &&
+             isOptStr(data, 'receiptRef', 80) &&
+             isOptStr(data, 'updatedByNote', 200) &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidVisitor(data, societyId) {
+      return data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+             data.residentUid is string && data.residentUid.size() <= 128 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.phone is string && data.phone.size() <= 20 &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             data.visitorType in ['GUEST', 'DELIVERY', 'CAB', 'SERVICE'] &&
+             data.vendorOrCompany is string && data.vendorOrCompany.size() <= 80 &&
+             isOptStr(data, 'vehicleNumber', 24) &&
+             data.purpose is string && data.purpose.size() <= 120 &&
+             data.passCode is string && data.passCode.size() >= 4 && data.passCode.size() <= 16 &&
+             data.status in ['PENDING_APPROVAL', 'PRE_APPROVED', 'INSIDE', 'EXITED', 'DENIED'] &&
+             isOptInt(data, 'entryAtMillis', 0, 9999999999999) &&
+             isOptInt(data, 'exitAtMillis', 0, 9999999999999) &&
+             isOptStr(data, 'approvedBy', 100) &&
+             data.gateName is string && data.gateName.size() >= 1 && data.gateName.size() <= 60 &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidComplaint(data, societyId) {
+      return data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.ticketId is string && data.ticketId.size() >= 3 && data.ticketId.size() <= 32 &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             data.raisedBy is string && data.raisedBy.size() >= 1 && data.raisedBy.size() <= 100 &&
+             data.category is string && data.category.size() >= 2 && data.category.size() <= 40 &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+             data.description is string && data.description.size() >= 1 && data.description.size() <= 1000 &&
+             data.priority in ['HIGH', 'NORMAL', 'LOW'] &&
+             data.status in ['SUBMITTED', 'UNDER_REVIEW', 'IN_PROGRESS', 'RESOLVED'] &&
+             data.assignedStaff is string && data.assignedStaff.size() <= 100 &&
+             isOptStr(data, 'photoUri', 600) &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidNotice(data, societyId) {
+      return data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 160 &&
+             data.body is string && data.body.size() >= 2 && data.body.size() <= 2000 &&
+             data.category in ['IMPORTANT', 'ANNOUNCEMENT', 'FESTIVAL', 'MAINTENANCE', 'EMERGENCY'] &&
+             data.author is string && data.author.size() >= 1 && data.author.size() <= 120 &&
+             data.pinned is bool &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidResident(data, societyId) {
+      return data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             data.wing is string && data.wing.size() >= 1 && data.wing.size() <= 10 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.phone is string && data.phone.size() <= 20 &&
+             data.occupancyType in ['OWNER', 'TENANT'] &&
+             data.membersCount is int && data.membersCount >= 1 && data.membersCount <= 30 &&
+             data.vehiclesCount is int && data.vehiclesCount >= 0 && data.vehiclesCount <= 20 &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidStaff(data, societyId) {
+      return data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.role is string && data.role.size() >= 2 && data.role.size() <= 60 &&
+             data.phone is string && data.phone.size() <= 20 &&
+             data.shift is string && data.shift.size() >= 2 && data.shift.size() <= 80 &&
+             data.onDuty is bool &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidFacility(data, societyId) {
+      return data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+             data.category is string && data.category.size() >= 2 && data.category.size() <= 40 &&
+             data.capacity is string && data.capacity.size() >= 1 && data.capacity.size() <= 60 &&
+             data.openHours is string && data.openHours.size() >= 2 && data.openHours.size() <= 60 &&
+             data.rules is string && data.rules.size() <= 400 &&
+             data.feeNote is string && data.feeNote.size() <= 80 &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidBooking(data, societyId) {
+      return data.societyId == societyId &&
+             data.adminUid is string && data.adminUid.size() >= 1 && data.adminUid.size() <= 128 &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.facilityId is string && isValidId(data.facilityId) &&
+             data.facilityName is string && data.facilityName.size() >= 2 && data.facilityName.size() <= 100 &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             data.bookedBy is string && data.bookedBy.size() >= 1 && data.bookedBy.size() <= 100 &&
+             data.dateLabel is string && data.dateLabel.size() >= 3 && data.dateLabel.size() <= 40 &&
+             data.timeSlot is string && data.timeSlot.size() >= 3 && data.timeSlot.size() <= 60 &&
+             data.status in ['PENDING', 'APPROVED', 'REJECTED'] &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidFamilyMember(data, userId) {
+      return data.userId == userId &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.relation is string && data.relation.size() >= 1 && data.relation.size() <= 40 &&
+             data.age is int && data.age >= 0 && data.age <= 130 &&
+             isOptStr(data, 'phone', 20) &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    function isValidVehicle(data, userId) {
+      return data.userId == userId &&
+             data.flatCode is string && data.flatCode.size() >= 1 && data.flatCode.size() <= 20 &&
+             data.type in ['Car', 'Two-Wheeler'] &&
+             data.model is string && data.model.size() >= 1 && data.model.size() <= 80 &&
+             data.plateNumber is string && data.plateNumber.size() >= 3 && data.plateNumber.size() <= 24 &&
+             data.parkingSlot is string && data.parkingSlot.size() <= 20 &&
+             isTs(data.createdAt) && isTs(data.updatedAt);
+    }
+
+    // ---- /users/{userId} (strictly private) ----
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().keys().hasAll(['userId', 'societyId', 'role', 'displayName', 'flatCode', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'societyId', 'role', 'displayName', 'email', 'phone', 'flatCode', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming()) &&
+                       (
+                         (incoming().role == 'ADMIN' && societyDoc(incoming().societyId).adminUid == request.auth.uid) ||
+                         (incoming().role in ['RESIDENT', 'GUARD'] && societyDoc(incoming().societyId).adminUid != request.auth.uid)
+                       );
+
+      allow update: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().societyId == existing().societyId &&
+                       incoming().role == existing().role &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'phone', 'flatCode', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Private Family Members
+      match /family/{memberId} {
+        allow get: if isValidId(userId) && isValidId(memberId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(memberId) && isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'flatCode', 'name', 'relation', 'age', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'flatCode', 'name', 'relation', 'age', 'phone', 'createdAt', 'updatedAt']) &&
+                         isValidFamilyMember(incoming(), userId);
+        allow update: if isValidId(userId) && isValidId(memberId) && isOwner(userId) &&
+                         isValidFamilyMember(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['flatCode', 'name', 'relation', 'age', 'phone', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(memberId) && isOwner(userId);
+      }
+
+      // Private Vehicles
+      match /vehicles/{vehicleId} {
+        allow get: if isValidId(userId) && isValidId(vehicleId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(vehicleId) && isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'flatCode', 'type', 'model', 'plateNumber', 'parkingSlot', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'flatCode', 'type', 'model', 'plateNumber', 'parkingSlot', 'createdAt', 'updatedAt']) &&
+                         isValidVehicle(incoming(), userId);
+        allow update: if isValidId(userId) && isValidId(vehicleId) && isOwner(userId) &&
+                         isValidVehicle(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['flatCode', 'type', 'model', 'plateNumber', 'parkingSlot', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(vehicleId) && isOwner(userId);
+      }
+    }
+
+    // ---- /societyCodes/{joinCode} (single-doc lookup, zero PII) ----
+    match /societyCodes/{joinCode} {
+      allow get: if isValidJoinCode(joinCode) && isSignedIn();
+      allow list: if false;
+      allow create: if isValidJoinCode(joinCode) &&
+                       isSignedIn() &&
+                       incoming().keys().hasAll(['societyId', 'societyName', 'adminUid', 'createdAt']) &&
+                       incoming().keys().hasOnly(['societyId', 'societyName', 'adminUid', 'createdAt']) &&
+                       isValidSocietyCode(incoming()) &&
+                       societyDoc(incoming().societyId).adminUid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isValidJoinCode(joinCode) && isSignedIn() && existing().adminUid == request.auth.uid;
+    }
+
+    // ---- /societies/{societyId} ----
+    match /societies/{societyId} {
+      allow get: if isValidId(societyId) && (isSocietyAdmin(societyId) || isSocietyMember(societyId));
+      allow list: if isSignedIn() && existing().adminUid == request.auth.uid;
+
+      allow create: if isValidId(societyId) &&
+                       isSignedIn() &&
+                       incoming().adminUid == request.auth.uid &&
+                       incoming().keys().hasAll(['name', 'city', 'joinCode', 'totalFlats', 'adminUid', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['name', 'city', 'joinCode', 'totalFlats', 'adminUid', 'createdAt', 'updatedAt']) &&
+                       isValidSociety(incoming());
+
+      allow update: if isValidId(societyId) &&
+                       isValidSociety(incoming()) &&
+                       isSocietyAdmin(societyId) &&
+                       incoming().adminUid == existing().adminUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'city', 'totalFlats', 'updatedAt']);
+
+      allow delete: if isValidId(societyId) && isSocietyAdmin(societyId);
+
+      // Members
+      match /members/{memberId} {
+        allow get: if isValidId(societyId) && isValidId(memberId) && (isOwner(memberId) || isSocietyAdmin(societyId));
+        allow list: if isSignedIn() && (existing().adminUid == request.auth.uid || existing().userId == request.auth.uid);
+
+        allow create: if isValidId(societyId) && isValidId(memberId) && isOwner(memberId) &&
+                         incoming().keys().hasAll(['userId', 'societyId', 'adminUid', 'role', 'displayName', 'flatCode', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'societyId', 'adminUid', 'role', 'displayName', 'phone', 'flatCode', 'gateShift', 'createdAt', 'updatedAt']) &&
+                         isValidMember(incoming(), societyId, memberId) &&
+                         incoming().adminUid == societyDoc(societyId).adminUid &&
+                         (
+                           (incoming().role == 'ADMIN' && societyDoc(societyId).adminUid == request.auth.uid) ||
+                           (incoming().role in ['RESIDENT', 'GUARD'] && societyDoc(societyId).adminUid != request.auth.uid)
+                         );
+
+        allow update: if isValidId(societyId) && isValidId(memberId) &&
+                         isValidMember(incoming(), societyId, memberId) &&
+                         (isOwner(memberId) || isSocietyAdmin(societyId)) &&
+                         incoming().userId == existing().userId &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().role == existing().role &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'flatCode', 'gateShift', 'updatedAt']);
+
+        allow delete: if isValidId(societyId) && isValidId(memberId) && (isOwner(memberId) || isSocietyAdmin(societyId));
+      }
+
+      // Maintenance Dues (Admin-only create/update/delete; Resident read-only own dues)
+      match /dues/{dueId} {
+        allow get: if isValidId(societyId) && isValidId(dueId) &&
+                      (isSocietyAdmin(societyId) || (isSignedIn() && existing().residentUid == request.auth.uid));
+        allow list: if isSignedIn() && (existing().adminUid == request.auth.uid || existing().residentUid == request.auth.uid);
+
+        allow create: if isValidId(societyId) && isValidId(dueId) &&
+                         incoming().keys().hasAll(['societyId', 'adminUid', 'residentUid', 'flatCode', 'residentName', 'monthLabel', 'amount', 'maintenanceBase', 'sinkingFund', 'waterCharge', 'parkingCharge', 'dueDateMillis', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['societyId', 'adminUid', 'residentUid', 'flatCode', 'residentName', 'monthLabel', 'amount', 'maintenanceBase', 'sinkingFund', 'waterCharge', 'parkingCharge', 'dueDateMillis', 'status', 'paidAtMillis', 'receiptRef', 'updatedByNote', 'createdAt', 'updatedAt']) &&
+                         isValidDue(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().adminUid == request.auth.uid;
+
+        allow update: if isValidId(societyId) && isValidId(dueId) &&
+                         isValidDue(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['residentUid', 'status', 'paidAtMillis', 'receiptRef', 'updatedByNote', 'updatedAt']);
+
+        allow delete: if isValidId(societyId) && isValidId(dueId) && isSocietyAdmin(societyId);
+      }
+
+      // Visitors (no login OTP; QR/PassCode entries)
+      match /visitors/{visitorId} {
+        allow get: if isValidId(societyId) && isValidId(visitorId) &&
+                      (isSocietyAdmin(societyId) || isSocietyGuard(societyId) ||
+                       (isSignedIn() && (existing().createdByUid == request.auth.uid || existing().residentUid == request.auth.uid)));
+        allow list: if isSignedIn() && (
+                      existing().adminUid == request.auth.uid ||
+                      existing().createdByUid == request.auth.uid ||
+                      existing().residentUid == request.auth.uid ||
+                      isSocietyGuard(societyId)
+                    );
+
+        allow create: if isValidId(societyId) && isValidId(visitorId) &&
+                         incoming().keys().hasAll(['societyId', 'adminUid', 'createdByUid', 'residentUid', 'name', 'phone', 'flatCode', 'visitorType', 'vendorOrCompany', 'purpose', 'passCode', 'status', 'gateName', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['societyId', 'adminUid', 'createdByUid', 'residentUid', 'name', 'phone', 'flatCode', 'visitorType', 'vendorOrCompany', 'vehicleNumber', 'purpose', 'passCode', 'status', 'entryAtMillis', 'exitAtMillis', 'approvedBy', 'gateName', 'createdAt', 'updatedAt']) &&
+                         isValidVisitor(incoming(), societyId) &&
+                         isSocietyMember(societyId) &&
+                         incoming().createdByUid == request.auth.uid &&
+                         incoming().adminUid == societyDoc(societyId).adminUid;
+
+        allow update: if isValidId(societyId) && isValidId(visitorId) &&
+                         isValidVisitor(incoming(), societyId) &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().createdByUid == existing().createdByUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           isSocietyAdmin(societyId) ||
+                           (
+                             (isSocietyGuard(societyId) || existing().createdByUid == request.auth.uid || existing().residentUid == request.auth.uid) &&
+                             incoming().diff(existing()).affectedKeys().hasOnly(['status', 'approvedBy', 'entryAtMillis', 'exitAtMillis', 'updatedAt'])
+                           )
+                         );
+
+        allow delete: if isValidId(societyId) && isValidId(visitorId) && isSocietyAdmin(societyId);
+      }
+
+      // Complaints (4-stage timeline)
+      match /complaints/{complaintId} {
+        allow get: if isValidId(societyId) && isValidId(complaintId) &&
+                      (isSocietyAdmin(societyId) || (isSignedIn() && existing().userId == request.auth.uid));
+        allow list: if isSignedIn() && (existing().adminUid == request.auth.uid || existing().userId == request.auth.uid);
+
+        allow create: if isValidId(societyId) && isValidId(complaintId) &&
+                         incoming().keys().hasAll(['societyId', 'adminUid', 'userId', 'ticketId', 'flatCode', 'raisedBy', 'category', 'title', 'description', 'priority', 'status', 'assignedStaff', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['societyId', 'adminUid', 'userId', 'ticketId', 'flatCode', 'raisedBy', 'category', 'title', 'description', 'priority', 'status', 'assignedStaff', 'photoUri', 'createdAt', 'updatedAt']) &&
+                         isValidComplaint(incoming(), societyId) &&
+                         isSocietyMember(societyId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().status == 'SUBMITTED' &&
+                         incoming().adminUid == societyDoc(societyId).adminUid;
+
+        allow update: if isValidId(societyId) && isValidId(complaintId) &&
+                         isValidComplaint(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'assignedStaff', 'updatedAt']);
+
+        allow delete: if isValidId(societyId) && isValidId(complaintId) && isSocietyAdmin(societyId);
+      }
+
+      // Notices (society members read; Admin writes)
+      match /notices/{noticeId} {
+        allow get: if isValidId(societyId) && isValidId(noticeId) && (isSocietyAdmin(societyId) || isSocietyMember(societyId));
+        allow list: if isSignedIn() && (existing().adminUid == request.auth.uid || isSocietyMember(societyId));
+
+        allow create: if isValidId(societyId) && isValidId(noticeId) &&
+                         incoming().keys().hasAll(['societyId', 'adminUid', 'title', 'body', 'category', 'author', 'pinned', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['societyId', 'adminUid', 'title', 'body', 'category', 'author', 'pinned', 'createdAt', 'updatedAt']) &&
+                         isValidNotice(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().adminUid == request.auth.uid;
+
+        allow update: if isValidId(societyId) && isValidId(noticeId) &&
+                         isValidNotice(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'category', 'pinned', 'updatedAt']);
+
+        allow delete: if isValidId(societyId) && isValidId(noticeId) && isSocietyAdmin(societyId);
+      }
+
+      // Residents Directory (Admin-only PII)
+      match /residents/{residentId} {
+        allow get: if isValidId(societyId) && isValidId(residentId) && isSocietyAdmin(societyId);
+        allow list: if isSignedIn() && existing().adminUid == request.auth.uid;
+
+        allow create: if isValidId(societyId) && isValidId(residentId) &&
+                         incoming().keys().hasAll(['societyId', 'adminUid', 'flatCode', 'wing', 'name', 'phone', 'occupancyType', 'membersCount', 'vehiclesCount', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['societyId', 'adminUid', 'flatCode', 'wing', 'name', 'phone', 'occupancyType', 'membersCount', 'vehiclesCount', 'createdAt', 'updatedAt']) &&
+                         isValidResident(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().adminUid == request.auth.uid;
+
+        allow update: if isValidId(societyId) && isValidId(residentId) &&
+                         isValidResident(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['flatCode', 'wing', 'name', 'phone', 'occupancyType', 'membersCount', 'vehiclesCount', 'updatedAt']);
+
+        allow delete: if isValidId(societyId) && isValidId(residentId) && isSocietyAdmin(societyId);
+      }
+
+      // Staff Directory (Admin-only PII)
+      match /staff/{staffId} {
+        allow get: if isValidId(societyId) && isValidId(staffId) && isSocietyAdmin(societyId);
+        allow list: if isSignedIn() && existing().adminUid == request.auth.uid;
+
+        allow create: if isValidId(societyId) && isValidId(staffId) &&
+                         incoming().keys().hasAll(['societyId', 'adminUid', 'name', 'role', 'phone', 'shift', 'onDuty', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['societyId', 'adminUid', 'name', 'role', 'phone', 'shift', 'onDuty', 'createdAt', 'updatedAt']) &&
+                         isValidStaff(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().adminUid == request.auth.uid;
+
+        allow update: if isValidId(societyId) && isValidId(staffId) &&
+                         isValidStaff(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'phone', 'shift', 'onDuty', 'updatedAt']);
+
+        allow delete: if isValidId(societyId) && isValidId(staffId) && isSocietyAdmin(societyId);
+      }
+
+      // Facilities (members read; Admin manages)
+      match /facilities/{facilityId} {
+        allow get: if isValidId(societyId) && isValidId(facilityId) && (isSocietyAdmin(societyId) || isSocietyMember(societyId));
+        allow list: if isSignedIn() && (existing().adminUid == request.auth.uid || isSocietyMember(societyId));
+
+        allow create: if isValidId(societyId) && isValidId(facilityId) &&
+                         incoming().keys().hasAll(['societyId', 'adminUid', 'name', 'category', 'capacity', 'openHours', 'rules', 'feeNote', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['societyId', 'adminUid', 'name', 'category', 'capacity', 'openHours', 'rules', 'feeNote', 'createdAt', 'updatedAt']) &&
+                         isValidFacility(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().adminUid == request.auth.uid;
+
+        allow update: if isValidId(societyId) && isValidId(facilityId) &&
+                         isValidFacility(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'capacity', 'openHours', 'rules', 'feeNote', 'updatedAt']);
+
+        allow delete: if isValidId(societyId) && isValidId(facilityId) && isSocietyAdmin(societyId);
+      }
+
+      // Facility Bookings
+      match /bookings/{bookingId} {
+        allow get: if isValidId(societyId) && isValidId(bookingId) &&
+                      (isSocietyAdmin(societyId) || (isSignedIn() && existing().userId == request.auth.uid));
+        allow list: if isSignedIn() && (existing().adminUid == request.auth.uid || existing().userId == request.auth.uid);
+
+        allow create: if isValidId(societyId) && isValidId(bookingId) &&
+                         incoming().keys().hasAll(['societyId', 'adminUid', 'userId', 'facilityId', 'facilityName', 'flatCode', 'bookedBy', 'dateLabel', 'timeSlot', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['societyId', 'adminUid', 'userId', 'facilityId', 'facilityName', 'flatCode', 'bookedBy', 'dateLabel', 'timeSlot', 'status', 'createdAt', 'updatedAt']) &&
+                         isValidBooking(incoming(), societyId) &&
+                         isSocietyMember(societyId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().status == 'PENDING' &&
+                         incoming().adminUid == societyDoc(societyId).adminUid;
+
+        allow update: if isValidId(societyId) && isValidId(bookingId) &&
+                         isValidBooking(incoming(), societyId) &&
+                         isSocietyAdmin(societyId) &&
+                         incoming().societyId == existing().societyId &&
+                         incoming().adminUid == existing().adminUid &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+        allow delete: if isValidId(societyId) && isValidId(bookingId) && isSocietyAdmin(societyId);
+      }
+    }
+  }
+}

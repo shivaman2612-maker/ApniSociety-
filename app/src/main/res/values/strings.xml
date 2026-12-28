@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Apni Society</string>
+    <string name="tagline">Aapki Society, Aapka Digital Management</string>
+    <string name="society_name">Apni Society</string>
+    <string name="role_resident">Resident</string>
+    <string name="role_admin">Admin</string>
+    <string name="role_guard">Security</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_bills">Dues</string>
+    <string name="nav_gate">Gate</string>
+    <string name="nav_helpdesk">Helpdesk</string>
+    <string name="nav_notices">Notices</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_dues">Dues</string>
+    <string name="nav_tickets">Tickets</string>
+    <string name="nav_entry">Gate Log</string>
+    <string name="nav_verify">Verify Pass</string>
+    <string name="nav_inside">Inside</string>
+    <string name="action_view_dues">View Dues</string>
+    <string name="action_approve_entry">Approve Entry</string>
+    <string name="action_deny_entry">Deny</string>
+    <string name="action_generate_qr_pass">Generate QR Pass</string>
+    <string name="action_raise_complaint">Raise Complaint</string>
+    <string name="action_publish_notice">Publish Notice</string>
+    <string name="action_mark_exit">Mark Exit</string>
+    <string name="action_verify_pass">Verify Gate Pass</string>
+    <string name="action_log_visitor">Log Visitor Entry</string>
+    <string name="cd_app_emblem">Apni Society Emblem</string>
+    <string name="cd_role_switcher">Switch user role</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_qr_code">Gate pass QR code</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_close">Close</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Apni Society",
+  "description": "Aapki Society, Aapka Digital Management — Fintech-grade residential housing society OS for Residents, Admins, and Security Guards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APNI SOCIETY — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E2855',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF0F9',
+        'on-primary-container': '#081B3D',
+        'secondary': '#0A8754',
+        'on-secondary': '#000503',
+        'secondary-container': '#E2F4EC',
+        'on-secondary-container': '#053B24',
+        'secondary-dark': '#076E43',
+        'on-secondary-dark': '#FFFFFF',
+        'surface': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EAE4D7',
+        'on-surface': '#0E2855',
+        'on-surface-variant': '#4A5568',
+        'muted-text': '#64748B',
+        'outline': '#8E909A',
+        'outline-variant': '#E2DDD2',
+        'success': '#0A8754',
+        'on-success': '#030303',
+        'success-container': '#E2F4EC',
+        'on-success-container': '#053B24',
+        'warning': '#EE7B1A',
+        'on-warning': '#2A1200',
+        'warning-container': '#FFF0E2',
+        'on-warning-container': '#5C2B00',
+        'error': '#E05252',
+        'on-error': '#1B1B1B',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col">
+      <header class="sticky top-0 z-20 border-b border-outline-variant bg-surface-container px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+        <a href="../profile/UserProfile.html" aria-label="Back to profile" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Settings</h1>
+      </header>
+
+      <main class="flex flex-col gap-section px-gutter-lg pt-gutter-lg">
+        <!-- App Preferences -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Preferences</h2>
+          <div class="rounded-lg border border-outline-variant bg-surface-container divide-y divide-outline-variant">
+            <div class="p-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">translate</span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Language</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">English (India) • हिंदी • मराठी</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+
+            <div class="p-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">dark_mode</span>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dark Mode</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Off (Light Theme)</span>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Toggle Dark Mode" class="relative inline-flex h-6 w-11 items-center rounded-full bg-surface-container-high p-0.5">
+                <span class="h-5 w-5 rounded-full bg-surface-container shadow-sm"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Notifications</h2>
+          <div class="rounded-lg border border-outline-variant bg-surface-container divide-y divide-outline-variant">
+            <div class="p-gutter-md flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Visitor Gate Alerts</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Instant ring when guests arrive</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Visitor Gate Alerts" class="relative inline-flex h-6 w-11 items-center justify-end rounded-full bg-primary p-0.5">
+                <span class="h-5 w-5 rounded-full bg-on-primary shadow-sm"></span>
+              </button>
+            </div>
+
+            <div class="p-gutter-md flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Maintenance &amp; Notices</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bill reminders and circulars</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Maintenance and Notices" class="relative inline-flex h-6 w-11 items-center justify-end rounded-full bg-primary p-0.5">
+                <span class="h-5 w-5 rounded-full bg-on-primary shadow-sm"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Help & Support -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Support</h2>
+          <div class="rounded-lg border border-outline-variant bg-surface-container divide-y divide-outline-variant">
+            <div class="p-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">support_agent</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Help &amp; Support</span>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">policy</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Privacy Policy &amp; Terms</span>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Isolated Logout Action -->
+    <footer class="px-gutter-lg pt-section flex flex-col gap-gutter-md">
+      <a href="../auth-login/LoginAndOtp.html" class="inline-flex w-full items-center justify-center gap-gutter-sm rounded-md border border-error bg-error-container px-gutter-xl py-gutter-md text-on-error-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Log Out</span>
+      </a>
+      <p class="text-center font-mono text-body-sm text-on-surface-variant" data-design-text-token="body-sm">APNI SOCIETY v2.4.0</p>
+    </footer>
+  </div>
+
+
+</body></html>

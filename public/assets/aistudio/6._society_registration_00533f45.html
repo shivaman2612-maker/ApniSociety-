@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APNI SOCIETY — Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E2855',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF0F9',
+        'on-primary-container': '#081B3D',
+        'secondary': '#0A8754',
+        'on-secondary': '#000503',
+        'secondary-container': '#E2F4EC',
+        'on-secondary-container': '#053B24',
+        'secondary-dark': '#076E43',
+        'on-secondary-dark': '#FFFFFF',
+        'surface': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EAE4D7',
+        'on-surface': '#0E2855',
+        'on-surface-variant': '#4A5568',
+        'muted-text': '#64748B',
+        'outline': '#8E909A',
+        'outline-variant': '#E2DDD2',
+        'success': '#0A8754',
+        'on-success': '#030303',
+        'success-container': '#E2F4EC',
+        'on-success-container': '#053B24',
+        'warning': '#EE7B1A',
+        'on-warning': '#2A1200',
+        'warning-container': '#FFF0E2',
+        'on-warning-container': '#5C2B00',
+        'error': '#E05252',
+        'on-error': '#1B1B1B',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] flex flex-col gap-gutter-lg px-gutter-lg py-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center gap-gutter-md">
+      <a href="../auth-login/LoginAndOtp.html" aria-label="Back to login" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Join or Create Society</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Choose your onboarding path &amp; role</p>
+      </div>
+    </header>
+
+    <!-- Create vs Join Society Segmented Tabs -->
+    <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+      <div role="tablist" aria-label="Society registration mode" class="grid grid-cols-2 rounded-md bg-surface-container-high p-gutter-xs">
+        <button role="tab" id="tab-join" aria-selected="true" aria-controls="panel-join" tabindex="0" onclick="switchRegTab(&#39;join&#39;)" class="rounded-sm bg-surface-container px-gutter-md py-gutter-sm text-primary shadow-sm">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Join Existing</span>
+        </button>
+        <button role="tab" id="tab-create" aria-selected="false" aria-controls="panel-create" tabindex="-1" onclick="switchRegTab(&#39;create&#39;)" class="rounded-sm px-gutter-md py-gutter-sm text-on-surface-variant">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Society</span>
+        </button>
+      </div>
+
+      <!-- Join Existing Society Panel -->
+      <section id="panel-join" role="tabpanel" aria-labelledby="tab-join" class="flex flex-col gap-gutter-lg">
+        <!-- Role Selection -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Select Your Role</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" class="flex flex-col items-center gap-gutter-xs rounded-lg border-2 border-primary bg-primary-container/50 p-gutter-md text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Resident</span>
+            </button>
+            <button type="button" class="flex flex-col items-center gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container p-gutter-md text-on-surface-variant">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Admin</span>
+            </button>
+            <button type="button" class="flex flex-col items-center gap-gutter-xs rounded-lg border border-outline-variant bg-surface-container p-gutter-md text-on-surface-variant">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_person</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Security</span>
+            </button>
+          </div>
+        </div>
+
+        <form class="rounded-lg border border-outline-variant bg-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Society Name or Code</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-lg" aria-hidden="true">search</span>
+              <input type="text" value="Gokuldham Heights CHS, Pune" class="w-full rounded-md border border-outline-variant bg-surface-container pl-10 pr-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Wing / Block</span>
+              <select class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary">
+                <option>Wing A</option>
+                <option>Wing B</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Flat Number</span>
+              <input type="text" value="A-402" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface focus:border-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+            <input type="text" value="Priya Sharma" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Occupancy Type</span>
+            <select class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary">
+              <option>Flat Owner (Residing)</option>
+              <option>Tenant</option>
+              <option>Family Member</option>
+            </select>
+          </label>
+
+          <a href="../resident-dashboard/ResidentDashboard.html" class="mt-gutter-sm inline-flex w-full items-center justify-center gap-gutter-sm rounded-md bg-primary px-gutter-xl py-gutter-md text-on-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Request Society Approval</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </form>
+      </section>
+
+      <!-- Create Society Panel -->
+      <section id="panel-create" role="tabpanel" aria-labelledby="tab-create" hidden class="flex flex-col gap-gutter-lg">
+        <form class="rounded-lg border border-outline-variant bg-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Housing Society Name</span>
+            <input type="text" placeholder="e.g. Emerald Residency CHS" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary">
+          </label>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">City</span>
+              <input type="text" placeholder="Pune" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Total Flats</span>
+              <input type="number" placeholder="120" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface focus:border-primary">
+            </label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Admin / Secretary Name</span>
+            <input type="text" placeholder="Rajesh Deshmukh" class="w-full rounded-md border border-outline-variant bg-surface-container px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary">
+          </label>
+          <a href="../admin-dashboard/AdminDashboard.html" class="mt-gutter-sm inline-flex w-full items-center justify-center gap-gutter-sm rounded-md bg-primary px-gutter-xl py-gutter-md text-on-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Digital Society</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain_add</span>
+          </a>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function switchRegTab(tab) {
+      var joinBtn = document.getElementById('tab-join');
+      var createBtn = document.getElementById('tab-create');
+      var joinPanel = document.getElementById('panel-join');
+      var createPanel = document.getElementById('panel-create');
+      if (tab === 'join') {
+        joinBtn.setAttribute('aria-selected', 'true');
+        createBtn.setAttribute('aria-selected', 'false');
+        joinBtn.className = 'rounded-sm bg-surface-container px-gutter-md py-gutter-sm text-primary shadow-sm';
+        createBtn.className = 'rounded-sm px-gutter-md py-gutter-sm text-on-surface-variant';
+        joinPanel.removeAttribute('hidden');
+        createPanel.setAttribute('hidden', '');
+      } else {
+        createBtn.setAttribute('aria-selected', 'true');
+        joinBtn.setAttribute('aria-selected', 'false');
+        createBtn.className = 'rounded-sm bg-surface-container px-gutter-md py-gutter-sm text-primary shadow-sm';
+        joinBtn.className = 'rounded-sm px-gutter-md py-gutter-sm text-on-surface-variant';
+        createPanel.removeAttribute('hidden');
+        joinPanel.setAttribute('hidden', '');
+      }
+    }
+  </script>
+
+
+</body></html>

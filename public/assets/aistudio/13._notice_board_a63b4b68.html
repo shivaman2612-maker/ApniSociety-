@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APNI SOCIETY — Notice Board</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E2855',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF0F9',
+        'on-primary-container': '#081B3D',
+        'secondary': '#0A8754',
+        'on-secondary': '#000503',
+        'secondary-container': '#E2F4EC',
+        'on-secondary-container': '#053B24',
+        'secondary-dark': '#076E43',
+        'on-secondary-dark': '#FFFFFF',
+        'surface': '#FAF8F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EFE6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EAE4D7',
+        'on-surface': '#0E2855',
+        'on-surface-variant': '#4A5568',
+        'muted-text': '#64748B',
+        'outline': '#8E909A',
+        'outline-variant': '#E2DDD2',
+        'success': '#0A8754',
+        'on-success': '#030303',
+        'success-container': '#E2F4EC',
+        'on-success-container': '#053B24',
+        'warning': '#EE7B1A',
+        'on-warning': '#2A1200',
+        'warning-container': '#FFF0E2',
+        'on-warning-container': '#5C2B00',
+        'error': '#E05252',
+        'on-error': '#1B1B1B',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 border-b border-outline-variant bg-surface-container px-gutter-lg py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../resident-dashboard/ResidentDashboard.html" aria-label="Back" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Notice Board</h1>
+      </div>
+      <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">4 Unread</span>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-gutter-lg pt-gutter-lg">
+      <!-- Category Filters -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" class="shrink-0 rounded-full bg-primary px-gutter-md py-gutter-xs font-label text-label-md text-on-primary" data-design-text-token="label-md">All</button>
+        <button type="button" class="shrink-0 rounded-full border border-outline-variant bg-surface-container px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Emergency</button>
+        <button type="button" class="shrink-0 rounded-full border border-outline-variant bg-surface-container px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Events</button>
+        <button type="button" class="shrink-0 rounded-full border border-outline-variant bg-surface-container px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Maintenance</button>
+      </div>
+
+      <!-- Emergency Notification -->
+      <article class="rounded-lg border border-error bg-error-container/40 p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="rounded-full bg-error-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-error-container" data-design-text-token="label-sm">Emergency</span>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 08:30 AM</span>
+        </div>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">MSEDCL Power Shutdown Notice</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          DG backup will run for lifts and common passages between 11:00 AM and 01:00 PM during transformer inspection.
+        </p>
+      </article>
+
+      <!-- Important Notice -->
+      <article class="rounded-lg border border-outline-variant bg-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="rounded-full bg-primary-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Important</span>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">27 Dec 2026</span>
+        </div>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Annual General Meeting (AGM)</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          All flat owners are invited to the AGM on Sunday, 11 Jan 2027 at 10:30 AM in the Clubhouse Hall to review the FY27 budget.
+        </p>
+      </article>
+
+      <!-- Festival Event -->
+      <article class="rounded-lg border border-outline-variant bg-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="rounded-full bg-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">Festival Event</span>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">26 Dec 2026</span>
+        </div>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">New Year Eve Celebration &amp; Dinner</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Join neighbours at the Clubhouse Lawn on 31 Dec from 8:00 PM onwards for live music, games, and community dinner.
+        </p>
+      </article>
+
+      <!-- Maintenance Update -->
+      <article class="rounded-lg border border-outline-variant bg-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="rounded-full bg-warning-container px-gutter-md py-gutter-xs font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Maintenance</span>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">24 Dec 2026</span>
+        </div>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Overhead Water Tank Cleaning</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Wing A and B overhead tanks will be cleaned on 29 Dec from 10:00 AM to 2:00 PM. Water supply resumes at 2:30 PM.
+        </p>
+      </article>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Resident navigation" class="fixed bottom-0 left-0 right-0 z-30 border-t border-outline-variant bg-surface-container px-gutter-sm py-gutter-sm">
+      <div class="grid grid-cols-5 items-center text-center">
+        <a href="../resident-dashboard/ResidentDashboard.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../facility-booking/FacilityBooking.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Services</span>
+        </a>
+        <a href="../visitor-management/VisitorManagement.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Visitors</span>
+        </a>
+        <a href="NoticeBoard.html" class="flex flex-col items-center gap-gutter-xs text-primary">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">campaign</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Notices</span>
+        </a>
+        <a href="../profile/UserProfile.html" class="flex flex-col items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>
