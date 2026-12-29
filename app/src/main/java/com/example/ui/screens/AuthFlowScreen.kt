@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import com.example.R
 import com.example.data.model.UserRole
+import com.example.ui.auth.isFirebaseConfigured
 import com.example.ui.auth.onGoogleSignInClicked
 import com.example.ui.components.SocietyCard
 import com.example.ui.theme.LogoCreamBackdrop
@@ -86,6 +87,7 @@ fun AuthFlowScreen(
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = Login, 1 = Sign Up
     var isLoading by remember { mutableStateOf(false) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
+    val firebaseReady = remember(context) { isFirebaseConfigured(context) }
 
     val colors = MaterialTheme.colorScheme
     val ext = SocietyTheme.colors
@@ -174,6 +176,15 @@ fun AuthFlowScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant
             )
+
+            if (!firebaseReady && errorMsg == null) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = "Firebase config missing in this APK build. Add app/google-services.json (GOOGLE_SERVICES_JSON secret in GitHub Actions) and rebuild to enable Google Sign-In.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ext.onWarningContainer
+                )
+            }
 
             if (errorMsg != null) {
                 Spacer(Modifier.height(10.dp))
